@@ -1,0 +1,190 @@
+# ===================================
+# Python
+# ===================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===================================
+# Virtual Environments
+# ===================================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# ===================================
+# Large Data Files & Datasets
+# ===================================
+*.csv
+*.parquet
+*.avro
+*.orc
+*.json
+*.jsonl
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.db
+*.sqlite
+*.sqlite3
+
+# Allow specific small config files if needed
+!config/*.json
+!examples/*.csv
+
+# ===================================
+# ML Models & Embeddings
+# ===================================
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pb
+*.tflite
+models/
+checkpoints/
+embeddings/
+*.npy
+*.npz
+
+# ===================================
+# RAG & Vector Database
+# ===================================
+rag_indices/
+chroma_db/
+chromadb/
+vector_store/
+faiss_index/
+*.index
+*.faiss
+
+# ===================================
+# Apache Spark
+# ===================================
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+logs/
+spark-events/
+*.parquet.crc
+*.csv.crc
+
+# ===================================
+# Kafka
+# ===================================
+kafka-logs/
+zookeeper/
+*.kafka
+
+# ===================================
+# Environment & Secrets
+# ===================================
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+credentials/
+
+# Keep example env file
+!.env.example
+
+# ===================================
+# Docker
+# ===================================
+docker-compose.override.yml
+.docker/
+
+# ===================================
+# IDEs & Editors
+# ===================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ===================================
+# Jupyter Notebooks
+# ===================================
+.ipynb_checkpoints/
+*.ipynb
+
+# ===================================
+# Testing & Coverage
+# ===================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ===================================
+# OS Specific
+# ===================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===================================
+# Project Specific
+# ===================================
+# Market data
+data/raw/
+data/processed/
+data/historical/
+data/splits/
+data/embeddings/
+
+# Research documents
+research_data/
+news_cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+*.old
