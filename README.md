@@ -1,4 +1,4 @@
-# FinAI Agent: Intelligent Trading System
+# Neuro Trade
 
 An enterprise-grade autonomous trading platform powered by locally-deployed Large Language Models, Apache Spark for distributed processing, and advanced Retrieval-Augmented Generation (RAG) techniques for context-aware market analysis.
 
@@ -71,43 +71,46 @@ This project implements a cutting-edge AI trading system that combines the power
 
 The platform follows a microservices-inspired architecture with distinct processing layers:
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                         Data Ingestion Layer                      │
-│  ┌────────────────┐         ┌──────────────────┐                │
-│  │  Alpaca Market │────────▶│  Apache Kafka    │                │
-│  │  Data Stream   │         │  Message Broker  │                │
-│  └────────────────┘         └──────────────────┘                │
-└───────────────────────────────────┬──────────────────────────────┘
-                                    │
-┌───────────────────────────────────▼──────────────────────────────┐
-│                       Processing Layer                            │
-│  ┌──────────────────┐         ┌──────────────────┐              │
-│  │  Spark Streaming │────────▶│  Technical       │              │
-│  │  Engine          │         │  Indicators      │              │
-│  └──────────────────┘         └──────────────────┘              │
-└───────────────────────────────────┬──────────────────────────────┘
-                                    │
-┌───────────────────────────────────▼──────────────────────────────┐
-│                      Intelligence Layer                           │
-│  ┌──────────────────┐         ┌──────────────────┐              │
-│  │  Research Data   │────────▶│                  │              │
-│  │  Aggregator      │         │   Local LLM +    │              │
-│  └──────────────────┘         │   RAG Engine     │              │
-│                               │   (Ollama)       │              │
-│  ┌──────────────────┐         │                  │              │
-│  │  ChromaDB Vector │◀───────▶│                  │              │
-│  │  Memory Store    │         └────────┬─────────┘              │
-│  └──────────────────┘                  │                        │
-└────────────────────────────────────────┼────────────────────────┘
-                                         │
-┌────────────────────────────────────────▼────────────────────────┐
-│                       Decision Layer                             │
-│  ┌──────────────────┐         ┌──────────────────┐             │
-│  │  Trading Agent   │────────▶│  Risk-Adjusted   │             │
-│  │  Orchestrator    │         │  Decision Engine │             │
-│  └──────────────────┘         └──────────────────┘             │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph DI["📥 Data Ingestion Layer"]
+        AM["Alpaca Market<br/>Data Stream"]
+        KF["Apache Kafka<br/>Message Broker"]
+    end
+    
+    subgraph PL["⚡ Processing Layer"]
+        SE["Spark Streaming<br/>Engine"]
+        TI["Technical<br/>Indicators"]
+    end
+    
+    subgraph IL["🧠 Intelligence Layer"]
+        RDA["Research Data<br/>Aggregator"]
+        LLM["Local LLM + RAG<br/>(Ollama)"]
+        VDB["ChromaDB<br/>Vector Memory"]
+    end
+    
+    subgraph DL["🎯 Decision Layer"]
+        TA["Trading Agent<br/>Orchestrator"]
+        RDE["Risk-Adjusted<br/>Decision Engine"]
+    end
+    
+    AM -->|Real-time Data| KF
+    KF -->|Stream| SE
+    SE -->|Process| TI
+    TI -->|Market Metrics| LLM
+    RDA -->|Research| LLM
+    LLM <-->|Store/Retrieve| VDB
+    LLM -->|Analysis| TA
+    TA -->|Execute| RDE
+    
+    style DI fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+    style PL fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    style IL fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style DL fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    
+    style LLM fill:#ffeb3b,stroke:#f57f17,stroke-width:3px
+    style VDB fill:#80deea,stroke:#006064,stroke-width:2px
+    style RDE fill:#ffab91,stroke:#bf360c,stroke-width:3px
 ```
 
 ---
